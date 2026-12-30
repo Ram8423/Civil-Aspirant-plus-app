@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a110b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Civil Aspirants+">
+    <meta name="description" content="Civil Aspirants Plus (Cawnporee Admin Academy) - UPSC, UPPSC & CAPF Coaching App by Sumit Sir, Kanpur.">
+    <!-- Inline PWA Web App Manifest (populated dynamically via Blob URL in JS for direct install) -->
+    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,{}">
+    <title>Civil Aspirants Plus | UPSC, UPPSC & CAPF App</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#24140a',
+                            900: '#1a110b',
+                            950: '#0d0805',
+                        },
+                        brand: {
+                            blue: '#16a34a',
+                            amber: '#22c55e',
+                            gold: '#f97316',
+                        },
+                        parrot: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        ember: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                            900: '#1a110b',
+                            950: '#0d0805',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Hide scrollbars cleanly for mobile app aesthetic */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { -webkit-tap-highlight-color: transparent; }
+        @keyframes slideUp {
+            from { transform: translateY(18px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 antialiased">
+
+    <!-- App Shell: Centered mobile viewport on desktop, full screen on mobile -->
+    <div id="app-shell" class="relative mx-auto flex min-h-screen max-w-md flex-col bg-slate-50 shadow-2xl dark:bg-navy-950">
+
+        <!-- 1. Fixed Top Header -->
+        <header class="sticky top-0 z-30 flex items-center justify-between border-b border-orange-950/60 bg-navy-900 px-4 py-3 text-white shadow-md">
+            <div class="flex items-center gap-2.5">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-parrot-400 via-parrot-500 to-ember-500 font-extrabold text-navy-950 shadow-inner">
+                    CA
+                </div>
+                <div>
+                    <h1 class="text-sm font-extrabold tracking-tight leading-none">
+                        Civil Aspirants <span class="text-parrot-400">Plus</span>
+                    </h1>
+                    <p class="mt-0.5 text-[10px] font-medium text-orange-200/80">Cawnporee Admin Academy • Kanpur</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="admin-header-badge" class="hidden rounded-full bg-parrot-500/20 px-2 py-0.5 text-[10px] font-bold text-parrot-400 ring-1 ring-parrot-400/40">
+                    ADMIN
+                </span>
+                <button id="header-dark-btn" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-800 text-parrot-400 hover:bg-ember-600/30 active:scale-95 transition">
+                    <i data-lucide="moon" class="h-4 w-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Direct Install App Banner (shown when beforeinstallprompt fires or on supported browsers) -->
+        <div id="pwa-install-banner" class="hidden items-center justify-between gap-2 border-b border-parrot-500/30 bg-gradient-to-r from-navy-950 via-navy-900 to-ember-900 px-4 py-2.5 text-white">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-parrot-500 text-navy-950">
+                    <i data-lucide="download" class="h-4 w-4"></i>
+                </span>
+                <div class="min-w-0">
+                    <p class="truncate text-[11px] font-extrabold text-parrot-400">Install Civil Aspirants+ App</p>
+                    <p class="truncate text-[10px] text-orange-100/80">Direct home screen access • Zero APK needed</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="triggerPwaInstall()" class="rounded-lg bg-parrot-500 px-2.5 py-1.5 text-[10px] font-extrabold text-navy-950 hover:bg-parrot-400 active:scale-95 transition">
+                    Install
+                </button>
+                <button onclick="dismissInstallBanner()" aria-label="Dismiss Install Banner" class="rounded-lg p-1 text-orange-200/70 hover:text-white">
+                    <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Main Scrollable Content -->
+        <main id="main-content" class="flex-1 overflow-y-auto px-4 pb-24 pt-4 no-scrollbar">
+
+            <!-- TAB 1: HOME -->
+            <section id="tab-home" class="tab-panel space-y-4">
+                <!-- Greeting Hero Card -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-ember-900 p-5 text-white shadow-lg ring-1 ring-parrot-500/25">
+                    <div class="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-parrot-500/20 blur-xl"></div>
+                    <div class="absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-ember-500/20 blur-xl"></div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-parrot-400">Jai Hind, Aspirant!</p>
+                    <h2 class="mt-1 text-xl font-extrabold leading-tight">Target UPSC, UPPSC &amp; CAPF with Clarity.</h2>
+                    <p id="daily-quote" class="mt-2.5 border-l-2 border-ember-500 pl-2.5 text-xs italic text-orange-100/90">
+                        "Discipline bridges the gap between your dream rank and reality." — Sumit Sir
+                    </p>
+                    <div class="mt-4 flex gap-2.5">
+                        <button onclick="switchTab('study')" class="flex-1 rounded-xl bg-parrot-500 px-3 py-2 text-xs font-extrabold text-navy-950 shadow hover:bg-parrot-400 active:scale-95 transition">
+                            Open Study Notes
+                        </button>
+                        <button onclick="switchTab('practice')" class="flex-1 rounded-xl bg-ember-500/20 px-3 py-2 text-xs font-bold text-orange-200 ring-1 ring-ember-500/50 hover:bg-ember-500/30 active:scale-95 transition">
+                            Daily MCQ Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Latest Announcement / Notice -->
+                <div class="rounded-2xl border border-ember-500/35 bg-ember-900/10 p-3.5 dark:bg-navy-900">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2.5">
+                            <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ember-500 text-navy-950">
+                                <i data-lucide="megaphone" class="h-4 w-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wide text-ember-600 dark:text-ember-500">Notice Board</p>
+                                <p id="home-announcement" class="mt-0.5 text-xs font-medium text-slate-800 dark:text-orange-100">
+                                    New UPPSC Integrated Mains + Prelims Mentorship Batch starting this Monday at Kanpur center!
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="openAnnouncementModal()" class="admin-only hidden shrink-0 rounded-lg bg-parrot-500/20 p-1.5 text-parrot-600 hover:bg-parrot-500/30 dark:text-parrot-400" title="Edit Notice">
+                            <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Grid -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                        <p id="stat-courses" class="text-lg font-extrabold text-brand-blue dark:text-amber-400">0</p>
+                        <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Courses</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                        <p id="stat-notes" class="text-lg font-extrabold text-brand-blue dark:text-amber-400">0</p>
+                        <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Study Notes</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-3 text-center shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                        <p id="stat-mcqs" class="text-lg font-extrabold text-brand-blue dark:text-amber-400">0</p>
+                        <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Daily MCQs</p>
+                    </div>
+                </div>
+
+                <!-- Featured Courses Preview -->
+                <div>
+                    <div class="mb-2.5 flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Featured Batches</h3>
+                        <button onclick="switchTab('courses')" class="text-xs font-semibold text-brand-blue dark:text-amber-400">View All →</button>
+                    </div>
+                    <div id="home-featured-courses" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: COURSES -->
+            <section id="tab-courses" class="tab-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Courses &amp; Batches</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Structured mentorship for every stage</p>
+                    </div>
+                    <button onclick="openCourseModal()" class="admin-only hidden items-center gap-1 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-navy-950 shadow hover:bg-amber-400 active:scale-95 transition">
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i> Add
+                    </button>
+                </div>
+
+                <!-- Filter Chips -->
+                <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                    <button onclick="setCourseFilter('All')" data-filter="All" class="course-chip rounded-full bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white transition dark:bg-amber-500 dark:text-navy-950">All</button>
+                    <button onclick="setCourseFilter('UPSC')" data-filter="UPSC" class="course-chip rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">UPSC</button>
+                    <button onclick="setCourseFilter('UPPSC')" data-filter="UPPSC" class="course-chip rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">UPPSC</button>
+                    <button onclick="setCourseFilter('CAPF')" data-filter="CAPF" class="course-chip rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">CAPF</button>
+                </div>
+
+                <!-- Courses Container -->
+                <div id="courses-list" class="space-y-3"></div>
+            </section>
+
+            <!-- TAB 3: STUDY NOTES -->
+            <section id="tab-study" class="tab-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Study Notes</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Cornell Notes, PYQ Analysis &amp; Current Affairs</p>
+                    </div>
+                    <button onclick="openNoteModal()" class="admin-only hidden items-center gap-1 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-navy-950 shadow hover:bg-amber-400 active:scale-95 transition">
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i> Add
+                    </button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative">
+                    <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+                    <input id="notes-search" oninput="renderNotes()" type="text" placeholder="Search notes, topics, or subjects..."
+                        class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-xs outline-none focus:border-brand-blue dark:border-slate-700 dark:bg-navy-900 dark:text-white dark:focus:border-amber-400">
+                </div>
+
+                <!-- Notes Filter Chips -->
+                <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                    <button onclick="setNoteFilter('All')" data-nfilter="All" class="note-chip rounded-full bg-navy-900 px-3 py-1.5 text-[11px] font-semibold text-white transition dark:bg-amber-500 dark:text-navy-950">All</button>
+                    <button onclick="setNoteFilter('Cornell Notes')" data-nfilter="Cornell Notes" class="note-chip whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">Cornell Notes</button>
+                    <button onclick="setNoteFilter('PYQ Analysis')" data-nfilter="PYQ Analysis" class="note-chip whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">PYQ Analysis</button>
+                    <button onclick="setNoteFilter('Current Affairs')" data-nfilter="Current Affairs" class="note-chip whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">Current Affairs</button>
+                    <button onclick="setNoteFilter('Bookmarked')" data-nfilter="Bookmarked" class="note-chip whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700">Bookmarked</button>
+                </div>
+
+                <!-- Notes Container -->
+                <div id="notes-list" class="space-y-3"></div>
+            </section>
+
+            <!-- TAB 4: PRACTICE (DAILY MCQs) -->
+            <section id="tab-practice" class="tab-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Daily Practice Quiz</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Instant explanations &amp; score tracking</p>
+                    </div>
+                    <button onclick="openMcqModal()" class="admin-only hidden items-center gap-1 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-navy-950 shadow hover:bg-amber-400 active:scale-95 transition">
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i> Add
+                    </button>
+                </div>
+
+                <!-- Live Score Bar -->
+                <div class="flex items-center justify-between rounded-2xl bg-navy-900 px-4 py-3 text-white shadow-md dark:border dark:border-slate-800">
+                    <div>
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Quiz Score</p>
+                        <p class="text-lg font-extrabold text-amber-400"><span id="quiz-score">0</span> / <span id="quiz-attempted">0</span></p>
+                    </div>
+                    <button onclick="resetQuiz()" class="rounded-xl bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 active:scale-95 transition">
+                        Reset Quiz
+                    </button>
+                </div>
+
+                <!-- MCQs Container -->
+                <div id="mcqs-list" class="space-y-3.5"></div>
+            </section>
+
+            <!-- TAB 5: PROFILE & ADMIN PANEL -->
+            <section id="tab-profile" class="tab-panel hidden space-y-4">
+                <!-- Institute / Mentor Profile Card -->
+                <div class="rounded-2xl bg-gradient-to-br from-navy-900 to-brand-blue p-5 text-white shadow-lg">
+                    <div class="flex items-center gap-3.5">
+                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-xl font-extrabold text-navy-950 shadow">
+                            ST
+                        </div>
+                        <div>
+                            <h2 class="text-base font-extrabold">Sumit Sir</h2>
+                            <p class="text-xs font-medium text-amber-300">Civil Aspirants Plus</p>
+                            <p class="mt-0.5 text-[11px] text-slate-300">Cawnporee Admin Academy • Kanpur, UP</p>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-xs leading-relaxed text-slate-200">
+                        Dedicated mentorship for UPSC CSE, UPPSC PCS, and CAPF Assistant Commandant with structured Cornell Notes, PYQ analysis, and answer writing.
+                    </p>
+                </div>
+
+                <!-- Preferences & Quick Info -->
+                <div class="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-sm dark:divide-orange-950/60 dark:border-orange-950/70 dark:bg-navy-900">
+                    <div class="flex items-center justify-between p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-parrot-500/15 text-parrot-600 dark:text-parrot-400">
+                                <i data-lucide="moon" class="h-4 w-4"></i>
+                            </div>
+                            <span class="text-xs font-semibold">Dark / OLED Mode</span>
+                        </div>
+                        <button onclick="toggleDarkMode()" class="relative h-6 w-11 rounded-full bg-slate-300 transition dark:bg-parrot-500">
+                            <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform dark:translate-x-5"></span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-ember-500/15 text-ember-600 dark:text-ember-500">
+                                <i data-lucide="bookmark" class="h-4 w-4"></i>
+                            </div>
+                            <span class="text-xs font-semibold">Bookmarked Notes</span>
+                        </div>
+                        <span id="profile-bookmark-count" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-navy-800 dark:text-parrot-400">0</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-parrot-500/15 text-parrot-600 dark:text-parrot-400">
+                                <i data-lucide="database" class="h-4 w-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold">Database Mode</p>
+                                <p id="db-mode-subtext" class="text-[10px] text-slate-500 dark:text-orange-200/70">Checking Firestore config...</p>
+                            </div>
+                        </div>
+                        <span id="db-mode-badge" class="rounded-full bg-ember-500/15 px-2.5 py-0.5 text-[10px] font-bold text-ember-600 dark:text-ember-500">Local Demo</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-ember-500/15 text-ember-600 dark:text-ember-500">
+                                <i data-lucide="map-pin" class="h-4 w-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold">Kanpur Center</p>
+                                <p class="text-[10px] text-slate-500 dark:text-orange-200/70">Offline &amp; Online Mentorship</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-semibold text-parrot-600 dark:text-parrot-400">Open</span>
+                    </div>
+                </div>
+
+                <!-- Direct App Install & APK Packaging Card -->
+                <div class="rounded-2xl border border-parrot-500/35 bg-navy-950 p-4 text-white shadow-md">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-parrot-500 text-navy-950">
+                                <i data-lucide="smartphone" class="h-4 w-4"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs font-extrabold text-parrot-400">Direct Install on Device</h3>
+                                <p class="text-[10px] text-orange-100/75">PWA Home Screen &amp; APK Guide</p>
+                            </div>
+                        </div>
+                        <button id="profile-install-btn" onclick="triggerPwaInstall()" class="rounded-xl bg-ember-500 px-3 py-1.5 text-[11px] font-extrabold text-navy-950 hover:bg-ember-600 hover:text-white transition">
+                            Install App
+                        </button>
+                    </div>
+                    <ol class="mt-3 space-y-1.5 text-[11px] text-orange-100/85 list-decimal pl-4">
+                        <li>Host this HTML file on HTTPS (Netlify, Vercel, or GitHub Pages).</li>
+                        <li>Open in <strong>Android Chrome</strong> → tap <strong>⋮ Menu</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong>.</li>
+                        <li>Need a standalone <strong>.APK</strong>? Paste your hosted URL into <strong>PWABuilder.com</strong> to generate an Android package.</li>
+                    </ol>
+                </div>
+
+                <!-- ADMIN LOGIN / CONTROL PANEL -->
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-orange-950/70 dark:bg-navy-900">
+                    <div id="admin-logged-out-view" class="space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-parrot-400 dark:bg-ember-500/20">
+                                <i data-lucide="shield-check" class="h-4 w-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">Admin Access</h3>
+                                <p class="text-[10px] text-slate-500 dark:text-orange-200/70">Authorized strictly for academy admin</p>
+                            </div>
+                        </div>
+                        <button onclick="handleAdminGoogleLogin()" class="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 py-2.5 text-xs font-bold text-parrot-400 shadow hover:bg-ember-900 active:scale-95 transition dark:bg-parrot-500 dark:text-navy-950">
+                            <i data-lucide="log-in" class="h-4 w-4"></i> Admin Sign-In with Google
+                        </button>
+                    </div>
+
+                    <div id="admin-logged-in-view" class="hidden space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-parrot-600 dark:text-parrot-400">Admin Panel Unlocked</p>
+                                <p id="admin-email-display" class="truncate text-xs font-semibold text-slate-700 dark:text-orange-100">ramtiwari8423@gmail.com</p>
+                            </div>
+                            <button onclick="handleAdminLogout()" class="shrink-0 rounded-lg bg-red-50 px-2.5 py-1.5 text-[10px] font-bold text-red-600 hover:bg-red-100 dark:bg-red-500/15 dark:text-red-400">
+                                Logout
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openCourseModal()" class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-2 text-[11px] font-bold text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100">
+                                <i data-lucide="plus-circle" class="h-3.5 w-3.5 text-parrot-500"></i> Add Course
+                            </button>
+                            <button onclick="openNoteModal()" class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-2 text-[11px] font-bold text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100">
+                                <i data-lucide="file-plus-2" class="h-3.5 w-3.5 text-amber-500"></i> Add Note
+                            </button>
+                            <button onclick="openMcqModal()" class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-2 text-[11px] font-bold text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100">
+                                <i data-lucide="help-circle" class="h-3.5 w-3.5 text-amber-500"></i> Add MCQ
+                            </button>
+                            <button onclick="openAnnouncementModal()" class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 py-2 text-[11px] font-bold text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100">
+                                <i data-lucide="megaphone" class="h-3.5 w-3.5 text-amber-500"></i> Edit Notice
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 3. Fixed Bottom Navigation Bar (5 Tabs) -->
+        <nav class="fixed bottom-0 left-1/2 z-30 flex w-full max-w-md -translate-x-1/2 items-center justify-around border-t border-slate-200 bg-white/95 px-2 pb-2 pt-1.5 backdrop-blur-md dark:border-slate-800 dark:bg-navy-900/95">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-1 flex-col items-center gap-0.5 py-1 text-brand-blue dark:text-amber-400">
+                <i data-lucide="home" class="h-5 w-5"></i>
+                <span class="text-[10px] font-bold">Home</span>
+            </button>
+            <button onclick="switchTab('courses')" data-tab="courses" class="nav-btn flex flex-1 flex-col items-center gap-0.5 py-1 text-slate-400 dark:text-slate-500">
+                <i data-lucide="graduation-cap" class="h-5 w-5"></i>
+                <span class="text-[10px] font-semibold">Courses</span>
+            </button>
+            <button onclick="switchTab('study')" data-tab="study" class="nav-btn flex flex-1 flex-col items-center gap-0.5 py-1 text-slate-400 dark:text-slate-500">
+                <i data-lucide="book-open" class="h-5 w-5"></i>
+                <span class="text-[10px] font-semibold">Study</span>
+            </button>
+            <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn flex flex-1 flex-col items-center gap-0.5 py-1 text-slate-400 dark:text-slate-500">
+                <i data-lucide="target" class="h-5 w-5"></i>
+                <span class="text-[10px] font-semibold">Practice</span>
+            </button>
+            <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-1 flex-col items-center gap-0.5 py-1 text-slate-400 dark:text-slate-500">
+                <i data-lucide="user-circle" class="h-5 w-5"></i>
+                <span class="text-[10px] font-semibold">Profile</span>
+            </button>
+        </nav>
+
+        <!-- Custom Toast Notification (No alert/confirm) -->
+        <div id="toast" class="pointer-events-none fixed left-1/2 top-16 z-50 hidden w-[90%] max-w-sm -translate-x-1/2 items-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-xs font-semibold text-white shadow-2xl ring-1 ring-white/10">
+            <span id="toast-dot" class="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span id="toast-message">Notification</span>
+        </div>
+
+        <!-- Generic Modal Container -->
+        <div id="modal-overlay" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center" onclick="if(event.target === this) closeModal()">
+            <div id="modal-box" class="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl animate-slide-up dark:bg-navy-900 sm:rounded-2xl max-h-[88vh] overflow-y-auto no-scrollbar">
+                <div class="mb-4 flex items-center justify-between">
+                    <h3 id="modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Modal</h3>
+                    <button onclick="closeModal()" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">
+                        <i data-lucide="x" class="h-4 w-4"></i>
+                    </button>
+                </div>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Modular SDK & Complete App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInAnonymously,
+            signInWithCustomToken,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Strict Admin Email Configuration
+        const ADMIN_EMAIL = 'ramtiwari8423@gmail.com';
+
+        // Direct PWA Manifest via Blob URL (Parrot Green + Blackish Orange SVG Icon)
+        (function setupInlineManifest() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1a110b"/><circle cx="152" cy="40" r="24" fill="#f97316" opacity="0.9"/><text x="96" y="118" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="76" fill="#22c55e">CA</text></svg>`;
+            const iconUri = 'data:image/svg+xml,' + encodeURIComponent(svgIcon);
+            const manifest = {
+                name: 'Civil Aspirants Plus',
+                short_name: 'Civil Aspirants+',
+                description: 'UPSC, UPPSC & CAPF Coaching App by Sumit Sir, Kanpur',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                orientation: 'portrait',
+                background_color: '#1a110b',
+                theme_color: '#1a110b',
+                icons: [
+                    { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const linkEl = document.getElementById('pwa-manifest-link');
+            if (linkEl) linkEl.href = URL.createObjectURL(blob);
+        })();
+
+        // Dynamic beforeinstallprompt handler for direct Android/Desktop install
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) {
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+            }
+        });
+
+        window.dismissInstallBanner = function() {
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }
+        };
+
+        window.triggerPwaInstall = async function() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    showToast('Installing Civil Aspirants+ on your device!', 'success');
+                    dismissInstallBanner();
+                } else {
+                    showToast('Install cancelled. You can install anytime from Chrome menu.', 'info');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                showToast('Tap Chrome ⋮ → "Install app" or "Add to Home screen".', 'info');
+            }
+        };
+
+        window.addEventListener('appinstalled', () => {
+            dismissInstallBanner();
+            showToast('Civil Aspirants+ installed on Home Screen!', 'success');
+        });
+
+        // Environment-aware Firebase Initialization
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'civil-aspirants-plus-kanpur';
+        let firebaseConfig = {
+            apiKey: "REPLACE_WITH_YOUR_FIREBASE_API_KEY",
+            authDomain: "REPLACE_WITH_YOUR_PROJECT.firebaseapp.com",
+            projectId: "REPLACE_WITH_YOUR_PROJECT_ID",
+            storageBucket: "REPLACE_WITH_YOUR_PROJECT.appspot.com",
+            messagingSenderId: "000000000000",
+            appId: "1:000000000000:web:000000000000"
+        };
+        let hasCustomFirebase = false;
+        if (typeof __firebase_config !== 'undefined') {
+            try {
+                firebaseConfig = JSON.parse(__firebase_config);
+                hasCustomFirebase = Boolean(firebaseConfig && firebaseConfig.apiKey && !String(firebaseConfig.apiKey).startsWith('REPLACE_'));
+            } catch (e) { console.error(e); }
+        } else {
+            hasCustomFirebase = Boolean(firebaseConfig.apiKey && !String(firebaseConfig.apiKey).startsWith('REPLACE_'));
+        }
+
+        function updateDbStatusBadge(isLive) {
+            const badge = document.getElementById('db-mode-badge');
+            const sub = document.getElementById('db-mode-subtext');
+            if (!badge || !sub) return;
+            if (isLive) {
+                badge.textContent = 'Firestore Live';
+                badge.className = 'rounded-full bg-parrot-500/20 px-2.5 py-0.5 text-[10px] font-bold text-parrot-600 dark:text-parrot-400';
+                sub.textContent = 'Real-time cloud sync active';
+            } else {
+                badge.textContent = 'Local Demo';
+                badge.className = 'rounded-full bg-ember-500/15 px-2.5 py-0.5 text-[10px] font-bold text-ember-600 dark:text-ember-500';
+                sub.textContent = 'Fallback data (add Firebase keys for sync)';
+            }
+        }
+        updateDbStatusBadge(hasCustomFirebase);
+
+        // Initialize Firebase app, Auth & Firestore collections
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+        const db = getFirestore(app);
+
+        const coursesCol = collection(db, 'artifacts', appId, 'public', 'data', 'courses');
+        const notesCol = collection(db, 'artifacts', appId, 'public', 'data', 'notes');
+        const mcqsCol = collection(db, 'artifacts', appId, 'public', 'data', 'mcqs');
+        const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+
+        // Default fallback content for students & first-time preview
+        const DEFAULT_COURSES = [
+            {
+                id: 'def-c1',
+                title: 'UPPCS Prelims Integrated Mentorship',
+                category: 'UPPSC',
+                timing: 'Mon–Sat • 7:30 AM (Kanpur + Live)',
+                fee: '₹8,999',
+                description: 'GS Prelims, UP Special, CSAT & 7-year PYQ decoding with Sumit Sir.',
+                syllabus: 'Polity & Governance PYQs\nUP Budget & Economic Survey\nModern History Cornell Sheets\nWeekly Full-Length Mock Analysis'
+            },
+            {
+                id: 'def-c2',
+                title: 'UPSC & PSIR Optional Foundation',
+                category: 'UPSC',
+                timing: 'Daily • 5:00 PM',
+                fee: '₹14,999',
+                description: 'Political Science & IR optional mastery paired with GS answer writing.',
+                syllabus: 'Western & Indian Political Thought\nIndian Government & Politics\nComparative Politics & IR\nFortnightly Mains Evaluation'
+            },
+            {
+                id: 'def-c3',
+                title: 'CAPF Assistant Commandant Batch',
+                category: 'CAPF',
+                timing: 'Tue–Sun • 9:00 AM',
+                fee: '₹6,499',
+                description: 'Paper-I objective GS & Paper-II Essay, Precis, Report and Grammar drills.',
+                syllabus: 'Internal Security & Border Issues\nEssay & Report Writing Templates\nQuantitative Aptitude & Reasoning'
+            }
+        ];
+
+        const DEFAULT_NOTES = [
+            {
+                id: 'def-n1',
+                title: 'Fundamental Rights (Art. 12–35) Cornell Sheet',
+                category: 'Cornell Notes',
+                subject: 'Polity',
+                content: 'Cue: Writs & Exceptions\nNotes: Art. 14 covers equality before law (UK) & equal protection (US). Art. 32 empowers SC for writs.\nSummary: Core justiciable safeguards against state excess.'
+            },
+            {
+                id: 'def-n2',
+                title: '7-Year UPPSC Modern History PYQ Themes',
+                category: 'PYQ Analysis',
+                subject: 'History',
+                content: 'High-frequency zones: Governor-General reforms, Peasant & Tribal movements, 1857 Kanpur/Awadh leadership, and INC sessions.'
+            },
+            {
+                id: 'def-n3',
+                title: 'India–Neighbourhood & Maritime Brief',
+                category: 'Current Affairs',
+                subject: 'IR',
+                content: 'Focus on SAGAR vision, connectivity corridors, and bilateral security frameworks relevant to UPSC GS-II & CAPF Paper-II.'
+            }
+        ];
+
+        const DEFAULT_MCQS = [
+            {
+                id: 'def-m1',
+                question: 'Which Article of the Constitution of India empowers the Supreme Court to issue writs for the enforcement of Fundamental Rights?',
+                options: ['Article 226', 'Article 32', 'Article 131', 'Article 143'],
+                correctIndex: 1,
+                explanation: 'Article 32 grants the right to move the Supreme Court by appropriate proceedings for enforcement of Fundamental Rights.'
+            },
+            {
+                id: 'def-m2',
+                question: 'Who led the 1857 uprising at Kanpur?',
+                options: ['Kunwar Singh', 'Nana Saheb', 'Begum Hazrat Mahal', 'Bakht Khan'],
+                correctIndex: 1,
+                explanation: 'Nana Saheb led the revolt in Kanpur, assisted by Tatya Tope and Azimullah Khan.'
+            }
+        ];
+
+        // Global App State
+        const state = {
+            courses: [...DEFAULT_COURSES],
+            notes: [...DEFAULT_NOTES],
+            mcqs: [...DEFAULT_MCQS],
+            announcement: "New UPPSC Integrated Mains + Prelims Mentorship Batch starting this Monday at Kanpur center!",
+            courseFilter: 'All',
+            noteFilter: 'All',
+            isAdmin: false,
+            adminUser: null,
+            quizAnswers: {},
+            bookmarks: JSON.parse(localStorage.getItem('cap_bookmarks') || '[]'),
+            pendingDelete: null
+        };
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderAll() {
+            const statCourses = document.getElementById('stat-courses');
+            const statNotes = document.getElementById('stat-notes');
+            const statMcqs = document.getElementById('stat-mcqs');
+            const noticeEl = document.getElementById('home-announcement');
+            const bookmarkCount = document.getElementById('profile-bookmark-count');
+            const featuredEl = document.getElementById('home-featured-courses');
+
+            if (statCourses) statCourses.textContent = state.courses.length;
+            if (statNotes) statNotes.textContent = state.notes.length;
+            if (statMcqs) statMcqs.textContent = state.mcqs.length;
+            if (noticeEl) noticeEl.textContent = state.announcement;
+            if (bookmarkCount) bookmarkCount.textContent = state.bookmarks.length;
+
+            if (featuredEl) {
+                featuredEl.innerHTML = state.courses.slice(0, 2).map(c => `
+                    <div onclick="switchTab('courses'); openSyllabusModal('${c.id}')" class="cursor-pointer rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm hover:border-parrot-500 transition dark:border-orange-950/70 dark:bg-navy-900">
+                        <div class="flex items-center justify-between">
+                            <span class="rounded-md bg-parrot-500/15 px-2 py-0.5 text-[10px] font-bold text-parrot-600 dark:text-parrot-400">${escapeHtml(c.category)}</span>
+                            <span class="text-xs font-extrabold text-ember-600 dark:text-ember-500">${escapeHtml(c.fee)}</span>
+                        </div>
+                        <h4 class="mt-1.5 text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(c.title)}</h4>
+                        <p class="mt-0.5 text-[11px] text-slate-500 dark:text-orange-200/70">${escapeHtml(c.timing)}</p>
+                    </div>
+                `).join('');
+            }
+
+            renderCourses();
+            renderNotes();
+            renderMcqs();
+            lucide.createIcons();
+        }
+
+        window.setCourseFilter = function(filter) {
+            state.courseFilter = filter;
+            document.querySelectorAll('.course-chip').forEach(btn => {
+                const active = btn.dataset.filter === filter;
+                btn.className = active
+                    ? 'course-chip rounded-full bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white transition dark:bg-parrot-500 dark:text-navy-950'
+                    : 'course-chip rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-orange-950/70';
+            });
+            renderCourses();
+            lucide.createIcons();
+        };
+
+        // Initialize Icons & Dark Mode
+        if (localStorage.getItem('cap_dark') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+        lucide.createIcons();
+
+        // ================= TOAST UTILITY =================
+        let toastTimer = null;
+        window.showToast = function(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const dot = document.getElementById('toast-dot');
+            const msg = document.getElementById('toast-message');
+            msg.textContent = message;
+            dot.className = 'h-2.5 w-2.5 shrink-0 rounded-full ' + (
+                type === 'error' ? 'bg-red-500' :
+                type === 'success' ? 'bg-emerald-400' : 'bg-amber-400'
+            );
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3400);
+        };
+
+        // ================= DARK MODE =================
+        window.toggleDarkMode = function() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('cap_dark', isDark ? 'true' : 'false');
+            const iconBtn = document.getElementById('header-dark-btn');
+            iconBtn.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="h-4 w-4"></i>`;
+            lucide.createIcons();
+        };
+
+        // ================= TAB NAVIGATION =================
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const activePanel = document.getElementById(`tab-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.dataset.tab === tabName;
+                btn.classList.toggle('text-brand-blue', isTarget);
+                btn.classList.toggle('dark:text-amber-400', isTarget);
+                btn.classList.toggle('text-slate-400', !isTarget);
+                btn.classList.toggle('dark:text-slate-500', !isTarget);
+                btn.querySelector('span').className = isTarget ? 'text-[10px] font-bold' : 'text-[10px] font-semibold';
+            });
+            document.getElementById('main-content').scrollTop = 0;
+        };
+
+        // ================= MODAL UTILITIES =================
+        window.openModal = function(title, bodyHtml) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            lucide.createIcons();
+        };
+        window.closeModal = function() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        };
+
+        // ================= ADMIN UI SYNC =================
+        function updateAdminUI() {
+            document.querySelectorAll('.admin-only').forEach(el => {
+                if (state.isAdmin) {
+                    el.classList.remove('hidden');
+                    if (el.tagName === 'BUTTON' && el.innerText.includes('Add')) el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            const badge = document.getElementById('admin-header-badge');
+            const outView = document.getElementById('admin-logged-out-view');
+            const inView = document.getElementById('admin-logged-in-view');
+
+            if (state.isAdmin && state.adminUser) {
+                badge.classList.remove('hidden');
+                outView.classList.add('hidden');
+                inView.classList.remove('hidden');
+                document.getElementById('admin-email-display').textContent = state.adminUser.email;
+            } else {
+                badge.classList.add('hidden');
+                outView.classList.remove('hidden');
+                inView.classList.add('hidden');
+            }
+            renderAll();
+        }
+
+        // ================= FIREBASE AUTH (ADMIN LOGIN) =================
+        async function seedDefaultDataIfEmpty() {
+            if (!state.isAdmin) return;
+            try {
+                if (state.courses.every(c => c.id.startsWith('def-'))) {
+                    for (const c of DEFAULT_COURSES) await addDoc(coursesCol, c);
+                }
+                if (state.notes.every(n => n.id.startsWith('def-'))) {
+                    for (const n of DEFAULT_NOTES) await addDoc(notesCol, n);
+                }
+                if (state.mcqs.every(m => m.id.startsWith('def-'))) {
+                    for (const m of DEFAULT_MCQS) await addDoc(mcqsCol, m);
+                }
+            } catch (err) {
+                console.warn('Seed skipped or failed:', err);
+            }
+        }
+
+        window.handleAdminGoogleLogin = async function() {
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                const email = (result.user?.email || '').toLowerCase();
+                if (email === ADMIN_EMAIL) {
+                    state.isAdmin = true;
+                    state.adminUser = result.user;
+                    updateAdminUI();
+                    showToast('Welcome Sumit Sir! Admin Panel Unlocked.', 'success');
+                    await seedDefaultDataIfEmpty();
+                } else {
+                    await signOut(auth);
+                    state.isAdmin = false;
+                    state.adminUser = null;
+                    updateAdminUI();
+                    showToast('Access Denied: Only authorized Admin can edit content.', 'error');
+                }
+            } catch (error) {
+                console.error('Admin Sign-In Error:', error);
+                showToast('Sign-in failed. Ensure Google Auth & Firebase config are enabled.', 'error');
+            }
+        };
+
+        window.handleAdminLogout = async function() {
+            try {
+                await signOut(auth);
+                state.isAdmin = false;
+                state.adminUser = null;
+                updateAdminUI();
+                showToast('Logged out of Admin Mode.', 'info');
+            } catch (err) {
+                showToast('Logout failed.', 'error');
+            }
+        };
+
+        // ================= INITIALIZE AUTH & FIRESTORE LISTENERS (RULES 2 & 3) =================
+        async function bootFirebase() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else if (!auth.currentUser) {
+                    await signInAnonymously(auth).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('Auth initialization fallback:', err);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (user && (user.email || '').toLowerCase() === ADMIN_EMAIL) {
+                    state.isAdmin = true;
+                    state.adminUser = user;
+                } else {
+                    state.isAdmin = false;
+                    state.adminUser = null;
+                }
+                updateAdminUI();
+            });
+
+            // Real-time listeners with error callbacks
+            onSnapshot(settingsDoc, (snap) => {
+                updateDbStatusBadge(true);
+                if (snap.exists() && snap.data().announcement) {
+                    state.announcement = snap.data().announcement;
+                    renderAll();
+                }
+            }, (err) => {
+                console.warn('Settings listener error:', err);
+            });
+
+            onSnapshot(coursesCol, (snap) => {
+                updateDbStatusBadge(true);
+                if (!snap.empty) {
+                    state.courses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }
+            }, (err) => {
+                console.warn('Courses listener error:', err);
+                updateDbStatusBadge(false);
+            });
+
+            onSnapshot(notesCol, (snap) => {
+                if (!snap.empty) {
+                    state.notes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }
+            }, (err) => {
+                console.warn('Notes listener error:', err);
+            });
+
+            onSnapshot(mcqsCol, (snap) => {
+                if (!snap.empty) {
+                    state.mcqs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }
+            }, (err) => {
+                console.warn('MCQs listener error:', err);
+            });
+        }
+
+        function renderCourses() {
+            const list = document.getElementById('courses-list');
+            const filtered = state.courseFilter === 'All'
+                ? state.courses
+                : state.courses.filter(c => c.category === state.courseFilter);
+
+            if (!filtered.length) {
+                list.innerHTML = `<p class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 dark:border-slate-700">No courses found in this category.</p>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(c => `
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-brand-blue dark:bg-amber-500/15 dark:text-amber-400">${escapeHtml(c.category)}</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm font-extrabold text-navy-900 dark:text-amber-400">${escapeHtml(c.fee)}</span>
+                            ${state.isAdmin ? `
+                                <button onclick="openCourseModal('${c.id}')" class="rounded-lg bg-slate-100 p-1.5 text-slate-700 hover:bg-amber-100 dark:bg-slate-800 dark:text-slate-200" title="Edit"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                                <button onclick="confirmDelete('courses', '${c.id}')" class="rounded-lg bg-red-50 p-1.5 text-red-600 hover:bg-red-100 dark:bg-red-500/15 dark:text-red-400" title="Delete"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <h3 class="mt-2 text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(c.title)}</h3>
+                    <p class="mt-1 flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        <i data-lucide="clock" class="h-3 w-3"></i> ${escapeHtml(c.timing)}
+                    </p>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(c.description)}</p>
+                    <button onclick="openSyllabusModal('${c.id}')" class="mt-3 w-full rounded-xl bg-slate-100 py-2 text-xs font-bold text-navy-900 hover:bg-amber-500 hover:text-navy-950 transition dark:bg-slate-800 dark:text-white dark:hover:bg-amber-500 dark:hover:text-navy-950">
+                        View Syllabus
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.openSyllabusModal = function(id) {
+            const c = state.courses.find(x => x.id === id);
+            if (!c) return;
+            const lines = (c.syllabus || 'Contact center for detailed syllabus.').split('\n').filter(Boolean);
+            openModal(c.title, `
+                <div class="space-y-3 text-xs">
+                    <div class="flex items-center justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
+                        <span class="font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(c.timing)}</span>
+                        <span class="text-sm font-extrabold text-brand-blue dark:text-amber-400">${escapeHtml(c.fee)}</span>
+                    </div>
+                    <p class="leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(c.description)}</p>
+                    <div>
+                        <p class="mb-2 font-bold text-slate-900 dark:text-white">Syllabus Highlights:</p>
+                        <ul class="space-y-1.5">
+                            ${lines.map(l => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500"></i><span>${escapeHtml(l)}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <button onclick="closeModal(); showToast('Visit Kanpur Center or contact Sumit Sir to enroll!', 'success');" class="mt-2 w-full rounded-xl bg-navy-900 py-2.5 font-bold text-white dark:bg-amber-500 dark:text-navy-950">
+                        Enroll / Request Callback
+                    </button>
+                </div>
+            `);
+        };
+
+        window.setNoteFilter = function(filter) {
+            state.noteFilter = filter;
+            document.querySelectorAll('.note-chip').forEach(btn => {
+                const active = btn.dataset.nfilter === filter;
+                btn.className = active
+                    ? 'note-chip whitespace-nowrap rounded-full bg-navy-900 px-3 py-1.5 text-[11px] font-semibold text-white transition dark:bg-amber-500 dark:text-navy-950'
+                    : 'note-chip whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200 transition dark:bg-navy-900 dark:text-slate-300 dark:ring-slate-700';
+            });
+            renderNotes();
+            lucide.createIcons();
+        };
+
+        window.toggleBookmark = function(id) {
+            if (state.bookmarks.includes(id)) {
+                state.bookmarks = state.bookmarks.filter(b => b !== id);
+                showToast('Bookmark removed', 'info');
+            } else {
+                state.bookmarks.push(id);
+                showToast('Saved to Bookmarks', 'success');
+            }
+            localStorage.setItem('cap_bookmarks', JSON.stringify(state.bookmarks));
+            document.getElementById('profile-bookmark-count').textContent = state.bookmarks.length;
+            renderNotes();
+            lucide.createIcons();
+        };
+
+        window.renderNotes = function() {
+            const q = (document.getElementById('notes-search').value || '').toLowerCase();
+            const list = document.getElementById('notes-list');
+            const filtered = state.notes.filter(n => {
+                const matchCat = state.noteFilter === 'All'
+                    || (state.noteFilter === 'Bookmarked' ? state.bookmarks.includes(n.id) : n.category === state.noteFilter);
+                const matchSearch = !q || (n.title + ' ' + n.subject + ' ' + n.content).toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (!filtered.length) {
+                list.innerHTML = `<p class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 dark:border-slate-700">No study notes matched.</p>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(n => {
+                const saved = state.bookmarks.includes(n.id);
+                return `
+                    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">${escapeHtml(n.category)}</span>
+                                <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(n.subject || '')}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="toggleBookmark('${n.id}')" class="rounded-lg p-1.5 ${saved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}" title="Bookmark">
+                                    <i data-lucide="bookmark" class="h-4 w-4 ${saved ? 'fill-amber-500' : ''}"></i>
+                                </button>
+                                ${state.isAdmin ? `
+                                    <button onclick="openNoteModal('${n.id}')" class="rounded-lg bg-slate-100 p-1.5 text-slate-700 dark:bg-slate-800 dark:text-slate-200"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                                    <button onclick="confirmDelete('notes', '${n.id}')" class="rounded-lg bg-red-50 p-1.5 text-red-600 dark:bg-red-500/15 dark:text-red-400"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <h3 class="mt-2 text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(n.title)}</h3>
+                        <p class="mt-1.5 line-clamp-3 whitespace-pre-line text-xs leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(n.content)}</p>
+                        <button onclick="openNoteViewer('${n.id}')" class="mt-2.5 text-xs font-bold text-brand-blue hover:underline dark:text-amber-400">Read Full Note →</button>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.openNoteViewer = function(id) {
+            const n = state.notes.find(x => x.id === id);
+            if (!n) return;
+            openModal(n.title, `
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">${escapeHtml(n.category)}</span>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(n.subject)}</span>
+                    </div>
+                    <div class="whitespace-pre-line rounded-xl bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-800 dark:bg-slate-800 dark:text-slate-200">${escapeHtml(n.content)}</div>
+                </div>
+            `);
+        };
+
+        // ================= PRACTICE (DAILY MCQs) =================
+        window.answerMcq = function(mcqId, chosenIndex) {
+            if (state.quizAnswers[mcqId] !== undefined) return;
+            state.quizAnswers[mcqId] = chosenIndex;
+            renderMcqs();
+            lucide.createIcons();
+        };
+
+        window.resetQuiz = function() {
+            state.quizAnswers = {};
+            renderMcqs();
+            lucide.createIcons();
+            showToast('Quiz reset! Try again.', 'info');
+        };
+
+        function renderMcqs() {
+            const list = document.getElementById('mcqs-list');
+            let score = 0;
+            let attempted = 0;
+
+            state.mcqs.forEach(m => {
+                if (state.quizAnswers[m.id] !== undefined) {
+                    attempted++;
+                    if (state.quizAnswers[m.id] === Number(m.correctIndex)) score++;
+                }
+            });
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-attempted').textContent = attempted;
+
+            if (!state.mcqs.length) {
+                list.innerHTML = `<p class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">No MCQs added yet.</p>`;
+                return;
+            }
+
+            list.innerHTML = state.mcqs.map((m, idx) => {
+                const chosen = state.quizAnswers[m.id];
+                const isAnswered = chosen !== undefined;
+                return `
+                    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Q${idx + 1}</span>
+                            ${state.isAdmin ? `
+                                <div class="flex gap-1">
+                                    <button onclick="openMcqModal('${m.id}')" class="rounded-lg bg-slate-100 p-1.5 text-slate-700 dark:bg-slate-800 dark:text-slate-200"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                                    <button onclick="confirmDelete('mcqs', '${m.id}')" class="rounded-lg bg-red-50 p-1.5 text-red-600 dark:bg-red-500/15 dark:text-red-400"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <p class="mt-2 text-xs font-bold leading-relaxed text-slate-900 dark:text-white">${escapeHtml(m.question)}</p>
+                        <div class="mt-3 space-y-2">
+                            ${(m.options || []).map((opt, oIdx) => {
+                                let cls = 'border-slate-200 bg-slate-50 text-slate-700 hover:border-brand-blue dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
+                                if (isAnswered) {
+                                    if (oIdx === Number(m.correctIndex)) {
+                                        cls = 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold dark:bg-emerald-500/20 dark:text-emerald-300';
+                                    } else if (oIdx === chosen) {
+                                        cls = 'border-red-500 bg-red-50 text-red-700 dark:bg-red-500/20 dark:text-red-300';
+                                    }
+                                }
+                                return `
+                                    <button onclick="answerMcq('${m.id}', ${oIdx})" ${isAnswered ? 'disabled' : ''}
+                                        class="flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${cls}">
+                                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/80 text-[10px] font-bold text-slate-700 dark:bg-navy-950 dark:text-slate-200">${String.fromCharCode(65 + oIdx)}</span>
+                                        <span>${escapeHtml(opt)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${isAnswered ? `
+                            <div class="mt-3 rounded-xl bg-blue-50 p-3 text-[11px] leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                                <span class="font-bold text-brand-blue dark:text-amber-400">Explanation:</span> ${escapeHtml(m.explanation)}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ================= ADMIN CRUD MODALS =================
+        window.openAnnouncementModal = function() {
+            if (!state.isAdmin) return showToast('Admin login required', 'error');
+            openModal('Edit Notice Board', `
+                <form onsubmit="saveAnnouncement(event)" class="space-y-3">
+                    <textarea id="f-announcement" rows="4" required class="w-full rounded-xl border border-slate-300 p-3 text-xs outline-none focus:border-amber-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">${escapeHtml(state.announcement)}</textarea>
+                    <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-xs font-bold text-navy-950 shadow">Save Notice</button>
+                </form>
+            `);
+        };
+        window.saveAnnouncement = async function(e) {
+            e.preventDefault();
+            const text = document.getElementById('f-announcement').value.trim();
+            try {
+                await setDoc(settingsDoc, { announcement: text }, { merge: true });
+                state.announcement = text;
+                renderAll();
+                closeModal();
+                showToast('Notice updated live!', 'success');
+            } catch (err) {
+                showToast('Failed to update notice. Check Firestore rules.', 'error');
+            }
+        };
+
+        window.openCourseModal = function(id = null) {
+            if (!state.isAdmin) return showToast('Admin login required', 'error');
+            const c = id ? state.courses.find(x => x.id === id) : { title: '', category: 'UPPSC', timing: '', fee: '', description: '', syllabus: '' };
+            openModal(id ? 'Edit Course' : 'Add New Course', `
+                <form onsubmit="saveCourse(event, '${id || ''}')" class="space-y-2.5 text-xs">
+                    <input id="c-title" required value="${escapeHtml(c.title)}" placeholder="Course Title" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    <select id="c-cat" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                        <option ${c.category === 'UPSC' ? 'selected' : ''}>UPSC</option>
+                        <option ${c.category === 'UPPSC' ? 'selected' : ''}>UPPSC</option>
+                        <option ${c.category === 'CAPF' ? 'selected' : ''}>CAPF</option>
+                    </select>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="c-timing" required value="${escapeHtml(c.timing)}" placeholder="Timing / Duration" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                        <input id="c-fee" required value="${escapeHtml(c.fee)}" placeholder="Fee (e.g. ₹9,999)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    </div>
+                    <textarea id="c-desc" required rows="2" placeholder="Short description" class="w-full rounded-xl border border-slate-300 p-3 outline-none dark:border-slate-700 dark:bg-slate-800">${escapeHtml(c.description)}</textarea>
+                    <textarea id="c-syl" rows="3" placeholder="Syllabus (one topic per line)" class="w-full rounded-xl border border-slate-300 p-3 outline-none dark:border-slate-700 dark:bg-slate-800">${escapeHtml(c.syllabus || '')}</textarea>
+                    <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 font-bold text-navy-950 shadow">Save Course</button>
+                </form>
+            `);
+        };
+        window.saveCourse = async function(e, id) {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('c-title').value.trim(),
+                category: document.getElementById('c-cat').value,
+                timing: document.getElementById('c-timing').value.trim(),
+                fee: document.getElementById('c-fee').value.trim(),
+                description: document.getElementById('c-desc').value.trim(),
+                syllabus: document.getElementById('c-syl').value.trim()
+            };
+            try {
+                if (id && !id.startsWith('def-')) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'courses', id), payload);
+                } else {
+                    await addDoc(coursesCol, payload);
+                }
+                closeModal();
+                showToast('Course saved to cloud!', 'success');
+            } catch (err) {
+                showToast('Error saving course. Check Firebase config.', 'error');
+            }
+        };
+
+        window.openNoteModal = function(id = null) {
+            if (!state.isAdmin) return showToast('Admin login required', 'error');
+            const n = id ? state.notes.find(x => x.id === id) : { title: '', category: 'Cornell Notes', subject: '', content: '' };
+            openModal(id ? 'Edit Study Note' : 'Add Study Note', `
+                <form onsubmit="saveNote(event, '${id || ''}')" class="space-y-2.5 text-xs">
+                    <input id="n-title" required value="${escapeHtml(n.title)}" placeholder="Note Title" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="n-cat" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                            <option ${n.category === 'Cornell Notes' ? 'selected' : ''}>Cornell Notes</option>
+                            <option ${n.category === 'PYQ Analysis' ? 'selected' : ''}>PYQ Analysis</option>
+                            <option ${n.category === 'Current Affairs' ? 'selected' : ''}>Current Affairs</option>
+                        </select>
+                        <input id="n-sub" required value="${escapeHtml(n.subject || '')}" placeholder="Subject (e.g. Polity)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    </div>
+                    <textarea id="n-content" required rows="5" placeholder="Write structured note content..." class="w-full rounded-xl border border-slate-300 p-3 outline-none dark:border-slate-700 dark:bg-slate-800">${escapeHtml(n.content)}</textarea>
+                    <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 font-bold text-navy-950 shadow">Save Note</button>
+                </form>
+            `);
+        };
+        window.saveNote = async function(e, id) {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('n-title').value.trim(),
+                category: document.getElementById('n-cat').value,
+                subject: document.getElementById('n-sub').value.trim(),
+                content: document.getElementById('n-content').value.trim()
+            };
+            try {
+                if (id && !id.startsWith('def-')) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'notes', id), payload);
+                } else {
+                    await addDoc(notesCol, payload);
+                }
+                closeModal();
+                showToast('Study note saved to cloud!', 'success');
+            } catch (err) {
+                showToast('Error saving note.', 'error');
+            }
+        };
+
+        window.openMcqModal = function(id = null) {
+            if (!state.isAdmin) return showToast('Admin login required', 'error');
+            const m = id ? state.mcqs.find(x => x.id === id) : { question: '', options: ['', '', '', ''], correctIndex: 0, explanation: '' };
+            openModal(id ? 'Edit MCQ' : 'Add Daily MCQ', `
+                <form onsubmit="saveMcq(event, '${id || ''}')" class="space-y-2.5 text-xs">
+                    <textarea id="m-q" required rows="2" placeholder="Enter question..." class="w-full rounded-xl border border-slate-300 p-3 outline-none dark:border-slate-700 dark:bg-slate-800">${escapeHtml(m.question)}</textarea>
+                    <input id="m-o0" required value="${escapeHtml(m.options[0] || '')}" placeholder="Option A" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    <input id="m-o1" required value="${escapeHtml(m.options[1] || '')}" placeholder="Option B" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    <input id="m-o2" required value="${escapeHtml(m.options[2] || '')}" placeholder="Option C" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    <input id="m-o3" required value="${escapeHtml(m.options[3] || '')}" placeholder="Option D" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800">
+                    <select id="m-ans" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800">
+                        <option value="0" ${Number(m.correctIndex) === 0 ? 'selected' : ''}>Correct Answer: Option A</option>
+                        <option value="1" ${Number(m.correctIndex) === 1 ? 'selected' : ''}>Correct Answer: Option B</option>
+                        <option value="2" ${Number(m.correctIndex) === 2 ? 'selected' : ''}>Correct Answer: Option C</option>
+                        <option value="3" ${Number(m.correctIndex) === 3 ? 'selected' : ''}>Correct Answer: Option D</option>
+                    </select>
+                    <textarea id="m-exp" required rows="2" placeholder="Explanation for the answer..." class="w-full rounded-xl border border-slate-300 p-3 outline-none dark:border-slate-700 dark:bg-slate-800">${escapeHtml(m.explanation)}</textarea>
+                    <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 font-bold text-navy-950 shadow">Save MCQ</button>
+                </form>
+            `);
+        };
+        window.saveMcq = async function(e, id) {
+            e.preventDefault();
+            const payload = {
+                question: document.getElementById('m-q').value.trim(),
+                options: [
+                    document.getElementById('m-o0').value.trim(),
+                    document.getElementById('m-o1').value.trim(),
+                    document.getElementById('m-o2').value.trim(),
+                    document.getElementById('m-o3').value.trim()
+                ],
+                correctIndex: Number(document.getElementById('m-ans').value),
+                explanation: document.getElementById('m-exp').value.trim()
+            };
+            try {
+                if (id && !id.startsWith('def-')) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'mcqs', id), payload);
+                } else {
+                    await addDoc(mcqsCol, payload);
+                }
+                closeModal();
+                showToast('MCQ saved to cloud!', 'success');
+            } catch (err) {
+                showToast('Error saving MCQ.', 'error');
+            }
+        };
+
+        window.confirmDelete = function(colName, id) {
+            if (!state.isAdmin) return showToast('Admin login required', 'error');
+            openModal('Confirm Delete', `
+                <p class="text-xs text-slate-600 dark:text-slate-300">Are you sure you want to permanently delete this item? This will update immediately for all students.</p>
+                <div class="mt-4 flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 rounded-xl bg-slate-100 py-2.5 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">Cancel</button>
+                    <button onclick="executeDelete('${colName}', '${id}')" class="flex-1 rounded-xl bg-red-600 py-2.5 text-xs font-bold text-white">Delete</button>
+                </div>
+            `);
+        };
+        window.executeDelete = async function(colName, id) {
+            try {
+                if (!id.startsWith('def-')) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', colName, id));
+                } else {
+                    state[colName] = state[colName].filter(item => item.id !== id);
+                    renderAll();
+                }
+                closeModal();
+                showToast('Item deleted.', 'success');
+            } catch (err) {
+                showToast('Delete failed. Check permissions.', 'error');
+            }
+        };
+
+        // Initial Render & Boot
+        renderAll();
+        bootFirebase();
+    </script>
+</body>
+</html>
